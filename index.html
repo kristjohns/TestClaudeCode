@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vessel Crane Control Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="container">
+        <canvas id="canvas"></canvas>
+
+        <!-- Control Panel -->
+        <div id="control-panel">
+            <h2>Crane Control System</h2>
+            <p class="subtitle">Based on Tysse & Egeland's Research</p>
+
+            <div class="section">
+                <h3>Wave Conditions</h3>
+                <div class="control-group">
+                    <label>Significant Wave Height (Hs)</label>
+                    <input type="range" id="waveHeight" min="0.5" max="5" step="0.1" value="2">
+                    <span id="waveHeightValue">2.0 m</span>
+                </div>
+                <div class="control-group">
+                    <label>Peak Wave Period (Tp)</label>
+                    <input type="range" id="wavePeriod" min="4" max="15" step="0.5" value="8">
+                    <span id="wavePeriodValue">8.0 s</span>
+                </div>
+                <div class="control-group">
+                    <label>Wave Direction</label>
+                    <input type="range" id="waveDirection" min="0" max="360" step="5" value="45">
+                    <span id="waveDirectionValue">45°</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Crane Control</h3>
+                <div class="control-group">
+                    <label>Slew (Rotation)</label>
+                    <input type="range" id="craneSlew" min="-180" max="180" step="1" value="0">
+                    <span id="craneSlewValue">0°</span>
+                </div>
+                <div class="control-group">
+                    <label>Boom Luff (Angle)</label>
+                    <input type="range" id="boomLuff" min="0" max="80" step="1" value="45">
+                    <span id="boomLuffValue">45°</span>
+                </div>
+                <div class="control-group">
+                    <label>Knuckle Angle</label>
+                    <input type="range" id="knuckleAngle" min="-90" max="90" step="1" value="30">
+                    <span id="knuckleAngleValue">30°</span>
+                </div>
+                <div class="control-group">
+                    <label>Cable Length</label>
+                    <input type="range" id="cableLength" min="5" max="30" step="0.5" value="15">
+                    <span id="cableLengthValue">15.0 m</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Motion Compensation</h3>
+                <div class="control-group checkbox-group">
+                    <input type="checkbox" id="heaveComp" checked>
+                    <label for="heaveComp">Heave Compensation</label>
+                </div>
+                <div class="control-group checkbox-group">
+                    <input type="checkbox" id="antiSway" checked>
+                    <label for="antiSway">Anti-Sway Control</label>
+                </div>
+                <div class="control-group">
+                    <label>Compensation Gain</label>
+                    <input type="range" id="compGain" min="0" max="1" step="0.05" value="0.8">
+                    <span id="compGainValue">0.80</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Vessel Motion</h3>
+                <div class="readout">
+                    <span class="label">Roll:</span>
+                    <span id="rollValue" class="value">0.0°</span>
+                </div>
+                <div class="readout">
+                    <span class="label">Pitch:</span>
+                    <span id="pitchValue" class="value">0.0°</span>
+                </div>
+                <div class="readout">
+                    <span class="label">Heave:</span>
+                    <span id="heaveValue" class="value">0.0 m</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Payload Status</h3>
+                <div class="readout">
+                    <span class="label">Sway X:</span>
+                    <span id="swayXValue" class="value">0.0°</span>
+                </div>
+                <div class="readout">
+                    <span class="label">Sway Y:</span>
+                    <span id="swayYValue" class="value">0.0°</span>
+                </div>
+                <div class="readout">
+                    <span class="label">Cable Tension:</span>
+                    <span id="tensionValue" class="value">100%</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <button id="resetBtn" class="btn">Reset Simulation</button>
+            </div>
+        </div>
+
+        <!-- Info Panel -->
+        <div id="info-panel">
+            <h3>About This Simulator</h3>
+            <p>This simulator demonstrates crane control on a vessel in waves, inspired by the research of <strong>Geir O. Tysse</strong> and <strong>Olav Egeland</strong> at NTNU.</p>
+            <p>Key features include:</p>
+            <ul>
+                <li>JONSWAP wave spectrum for realistic ocean motion</li>
+                <li>Coupled vessel-crane dynamics</li>
+                <li>Knuckle boom crane with articulated joints</li>
+                <li>Active heave compensation</li>
+                <li>Anti-sway payload control</li>
+            </ul>
+            <p class="toggle-hint">Press <kbd>H</kbd> to toggle this panel</p>
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
